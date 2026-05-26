@@ -1,0 +1,1106 @@
+<!-- !st page of website interface -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head >
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Luxury Header</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    .custom-bg { background-color: #f9f4eb; border-bottom: 1px solid #402a20;}
+    
+      .floating-logo {
+        position: absolute;
+        left: 45%;
+        top:-70px;
+        width: 140px;
+      }
+      .navbar-nav { padding-top: 10px; } 
+
+      .floating-logo { width: 140px; }
+    
+    ul{
+      top: 45px;
+      position: relative;
+    }
+
+    .search-trigger {
+          color: #000;
+          position: absolute;
+          top:33px;
+    }
+    
+
+.flag-img {
+    width: 20px;
+    height: 15px;
+    object-fit: cover;
+    margin-right: 8px;
+  }
+
+.icon i {
+  font-size: 37px;     
+  display: flex;
+}
+.icon a {
+    text-decoration: none;
+    position: absolute;
+    top: -65px;
+    font-size: 24px;     
+}
+
+.bi-cart {
+  font-size: 30px ; 
+  display: inline-block;
+  text-decoration: none ; 
+  vertical-align: middle;
+  color: #000000;
+  position: relative;
+  top: -80px;
+  left: 55px;
+}
+
+/* 1. Force the dropdown to use the full header width */
+.nav-item.dropdown { position: static; }
+
+.custom-mega-menu {
+  /* display: none; Hidden by default */
+    width: 100vw !important; 
+    left: 20px !important;      
+    top: 100% !important;  
+    margin: 0 !important;
+    display: none;
+    border: none !important;
+    background-color: #f2eada !important;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    z-index: 9999; 
+}
+.mega-menu-content {
+    max-width: 1300px;
+    display: flex;
+    justify-content: space-between;
+}
+.nav-item.dropdown:hover .custom-mega-menu,
+.custom-mega-menu.show {
+    display: block !important;
+}
+
+/* 2. Show the menu when hovering (Desktop only) */
+@media (min-width: 768px) {
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+/* 3. Style those black brand boxes */
+.brand-box {
+  background: #000;
+  color: #fff;
+  width: 100px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+/* Sidebar Styling */
+.custom-cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Start hidden off-screen */
+    width: 380px;
+    height: 100vh;
+    background-color: #f2eada; /* Matches your luxury theme */
+    z-index: 9999;
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth slide */
+    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+}
+
+/* The Magic: When checkbox is checked, move sidebar into view */
+.cart-checkbox-hidden:checked ~ .custom-cart-sidebar {
+    right: 0;
+}
+
+/* Darkened Overlay Logic */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9998;
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.cart-checkbox-hidden:checked ~ .cart-overlay {
+    visibility: visible;
+    opacity: 2;
+}
+
+/* Formatting for your specific Icon */
+.bi-cart {
+    font-size: 30px;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.italic {
+    font-style: italic;
+}
+.form-control{
+  position: relative;
+  left: -60px;
+}
+
+.nav-item.dropdown { position: static; }
+
+.custom-mega-menu {
+    width: 100vw !important; 
+    left: 20px !important;      
+    top: 100% !important;  
+    margin: 0 !important;
+    display: none;
+    border: none !important;
+    background-color: #f2eada !important;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    z-index: 9999; 
+}
+.mega-menu-content {
+    max-width: 1300px;
+    display: flex;
+    justify-content: space-between;
+}
+.nav-item.dropdown:hover .custom-mega-menu,
+.custom-mega-menu.show {
+    display: block !important;
+}
+
+@media (min-width: 768px) {
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+
+</style>
+</head>
+
+<body class="bg-white">
+<header class="position-relative">
+<nav class="navbar navbar-expand-xl custom-bg py-4">
+    
+<div class="container">
+<div class="header-item">
+      <a href="/website-task/2nd-product-page.html" class="search-trigger">
+        <i class="bi bi-search fs-4"></i>
+      </a>
+</div>
+
+      <a class="navbar-brand" href="/website-task/front-page.html ">
+        <img src="/Website-image/unnamed-removebg-preview.png" class="floating-logo py-5" alt="Logo">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse py-4" id="mainNav">
+        
+      <ul class="navbar-nav mx-auto gap-md-12 text-center">
+
+      <style>
+  /* Breaks the dropdown out to full screen width */
+  .bootstrap-mega-menu {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100vw !important;
+    border-radius: 0 !important;
+      background-color: #f9f4eb !important;
+  }
+  /* Keeps promo images perfectly square/proportional without distortion */
+  .mega-promo-img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+</style>
+<li class="nav-item dropdown position-static">
+  <a class="nav-link dropdown-toggle text-dark fw-bold px-3" href="#" id="shopMega" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    SHOP
+  </a>
+  
+  <div class="dropdown-menu bootstrap-mega-menu bg-light border-0 shadow-lg p-4 p-lg-5" aria-labelledby="shopMega">
+    <div class="container-fluid">
+      <div class="row g-4">
+        
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+          <h6 class="text-dark fw-bold text-uppercase mb-3 pb-2 border-bottom border-secondary border-opacity-25" style="font-size: 0.8rem; letter-spacing: 1px;">Featured Brands</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">Ray Ban</a>
+            <a class="text-decoration-none text-muted small" href="#">Prada</a>
+            <a class="text-decoration-none text-muted small" href="#">Balenciaga</a>
+            <a class="text-decoration-none text-muted small" href="#">Tom Ford</a>
+            <a class="text-decoration-none text-muted small" href="#">Versace</a>
+            <a class="text-decoration-none text-muted small" href="#">Valentino</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+          <h6 class="text-dark fw-bold text-uppercase mb-3 pb-2 border-bottom border-secondary border-opacity-25" style="font-size: 0.8rem; letter-spacing: 1px;">By Style</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">Aviators</a>
+            <a class="text-decoration-none text-muted small" href="#">Cateyes</a>
+            <a class="text-decoration-none text-muted small" href="#">Round</a>
+            <a class="text-decoration-none text-muted small" href="#">Rectangular</a>
+            <a class="text-decoration-none text-muted small" href="#">Square</a>
+            <a class="text-decoration-none text-muted small" href="#">Reading Glasses</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+          <h6 class="text-dark fw-bold text-uppercase mb-3 pb-2 border-bottom border-secondary border-opacity-25" style="font-size: 0.8rem; letter-spacing: 1px;">By Type</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">Sunglasses</a>
+            <a class="text-decoration-none text-muted small" href="#">Frames</a>
+            <a class="text-decoration-none text-muted small" href="#">Contact Lenses</a>
+            <a class="text-decoration-none text-muted small" href="#">Accessories</a>
+            <a class="text-decoration-none text-muted small" href="#">Clip On</a>
+            <a class="text-decoration-none text-muted small" href="#">Kids</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+          <h6 class="text-dark fw-bold text-uppercase mb-3 pb-2 border-bottom border-secondary border-opacity-25" style="font-size: 0.8rem; letter-spacing: 1px;">By Gender</h6>
+          <div class="d-flex flex-column gap-2 mb-4">
+            <a class="text-decoration-none text-muted small" href="#">Women</a>
+            <a class="text-decoration-none text-muted small" href="#">Men</a>
+            <a class="text-decoration-none text-muted small" href="#">Unisex</a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4 border-start-lg ps-lg-4">
+          <h6 class="text-dark fw-bold text-uppercase mb-3 pb-2 border-bottom border-secondary border-opacity-25" style="font-size: 0.8rem; letter-spacing: 1px;">Trending Picks</h6>
+          <div class="row g-2">
+            
+            <div class="col-4">
+              <a href="#" class="text-decoration-none text-center d-block text-dark">
+                <img src="https://i1-c.pinimg.com/1200x/b6/0f/2b/b60f2b3499b43a48ab2d8a374d52d85b.jpg" class="img-fluid w-100 mega-promo-img rounded shadow-sm" alt="Picks 1">
+                <span class="d-block mt-2 fw-bold text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">PRADA</span>
+              </a>
+            </div>
+
+            <div class="col-4">
+              <a href="#" class="text-decoration-none text-center d-block text-dark">
+                <img src="https://i1-c.pinimg.com/736x/19/ad/25/19ad25c53674392e784734f5ddce5517.jpg" class="img-fluid w-100 mega-promo-img rounded shadow-sm" alt="Picks 2">
+                <span class="d-block mt-2 fw-bold text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">RAYBAN</span>
+              </a>
+            </div>
+
+            <div class="col-4">
+              <a href="#" class="text-decoration-none text-center d-block text-dark">
+                <img src="https://i1-c.pinimg.com/736x/43/c4/35/43c435f36cb84867e6d1dd99218bcfc8.jpg" class="img-fluid w-100 mega-promo-img rounded shadow-sm" alt="Picks 3">
+                <span class="d-block mt-2 fw-bold text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">VERSACE</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</li>
+
+<style>
+  /* This ensures the wide box snaps directly to the very left edge of the monitor */
+  .mega-left-zero {
+    left: -205px !important;
+  }
+</style>
+
+<li class="nav-item dropdown position-static">
+  <a class="nav-link dropdown-toggle text-dark fw-bold px-3" href="#" id="brandMegaDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="letter-spacing: 1px;">
+    BRAND
+  </a>
+  
+  <div class="dropdown-menu mega-left-zero vw-100 border-0 shadow-lg m-0 rounded-0 p-4 p-md-5" 
+       aria-labelledby="brandMegaDropdown" 
+       style="max-height: calc(100vh - 90px); overflow-y: auto; background-color: #f9f4eb;">
+    
+    <div class="container-fluid">
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 g-lg-5">
+        
+        <div class="col">
+          <h6 class="text-dark fw-bold text-uppercase pb-2 mb-3 border-bottom border-dark border-opacity-25" style="font-size: 0.85rem; letter-spacing: 2px;">A — C</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">Ahlem</a>
+            <a class="text-decoration-none text-muted small" href="#">Akoni</a>
+            <a class="text-decoration-none text-muted small" href="#">Alexander McQueen</a>
+            <a class="text-decoration-none text-muted small" href="#">Anna-Karin Karlsson</a>
+            <a class="text-decoration-none text-muted small" href="#">Balenciaga</a>
+            <a class="text-decoration-none text-muted small" href="#">Balmain</a>
+            <a class="text-decoration-none text-muted small" href="#">Bottega Veneta</a>
+            <a class="text-decoration-none text-muted small" href="#">Burberry</a>
+            <a class="text-decoration-none text-muted small" href="#">Bvlgari</a>
+            <a class="text-decoration-none text-muted small" href="#">Capote</a>
+            <a class="text-decoration-none text-muted small" href="#">Cartier</a>
+            <a class="text-decoration-none text-muted small" href="#">Carrera</a>
+            <a class="text-decoration-none text-muted small" href="#">Celine</a>
+            <a class="text-decoration-none text-muted small" href="#">Chloe</a>
+          </div>
+        </div>
+
+        <div class="col">
+          <h6 class="text-dark fw-bold text-uppercase pb-2 mb-3 border-bottom border-dark border-opacity-25" style="font-size: 0.85rem; letter-spacing: 2px;">D — K</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">David Beckham</a>
+            <a class="text-decoration-none text-muted small" href="#">Dior</a>
+            <a class="text-decoration-none text-muted small" href="#">Dolce &amp; Gabbana</a>
+            <a class="text-decoration-none text-muted small" href="#">Dsquared2</a>
+            <a class="text-decoration-none text-muted small" href="#">Emporio Armani</a>
+            <a class="text-decoration-none text-muted small" href="#">Esmont</a>
+            <a class="text-decoration-none text-muted small" href="#">Eyepetizer</a>
+            <a class="text-decoration-none text-muted small" href="#">Fendi</a>
+            <a class="text-decoration-none text-muted small" href="#">For Art's Sake</a>
+            <a class="text-decoration-none text-muted small" href="#">Gast</a>
+            <a class="text-decoration-none text-muted small" href="#">Giorgio Armani</a>
+            <a class="text-decoration-none text-muted small" href="#">Givenchy</a>
+            <a class="text-decoration-none text-muted small" href="#">Gucci</a>
+            <a class="text-decoration-none text-muted small" href="#">Hublot</a>
+            <a class="text-decoration-none text-muted small" href="#">Hugo Boss</a>
+            <a class="text-decoration-none text-muted small" href="#">Izipizi</a>
+            <a class="text-decoration-none text-muted small" href="#">Jacques Marie Mage</a>
+            <a class="text-decoration-none text-muted small" href="#">Jimmy Choo</a>
+            <a class="text-decoration-none text-muted small" href="#">John Dalia</a>
+            <a class="text-decoration-none text-muted small" href="#">Kaleos</a>
+          </div>
+        </div>
+
+        <div class="col">
+          <h6 class="text-dark fw-bold text-uppercase pb-2 mb-3 border-bottom border-dark border-opacity-25" style="font-size: 0.85rem; letter-spacing: 2px;">L — P</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">Lindberg</a>
+            <a class="text-decoration-none text-muted small" href="#">Leimann</a>
+            <a class="text-decoration-none text-muted small" href="#">Masunaga</a>
+            <a class="text-decoration-none text-muted small" href="#">Matsuda</a>
+            <a class="text-decoration-none text-muted small" href="#">Marc Jacobs</a>
+            <a class="text-decoration-none text-muted small" href="#">Maybach</a>
+            <a class="text-decoration-none text-muted small" href="#">Maui Jim</a>
+            <a class="text-decoration-none text-muted small" href="#">Miu Miu</a>
+            <a class="text-decoration-none text-muted small" href="#">Moncler</a>
+            <a class="text-decoration-none text-muted small" href="#">Montblanc</a>
+            <a class="text-decoration-none text-muted small" href="#">Moscot</a>
+            <a class="text-decoration-none text-muted small" href="#">Oakley</a>
+            <a class="text-decoration-none text-muted small" href="#">Oakley Meta</a>
+            <a class="text-decoration-none text-muted small" href="#">Off White</a>
+            <a class="text-decoration-none text-muted small" href="#">Oliver Peoples</a>
+            <a class="text-decoration-none text-muted small" href="#">Ophy</a>
+            <a class="text-decoration-none text-muted small" href="#">Prada</a>
+            <a class="text-decoration-none text-muted small" href="#">Prada Sports</a>
+            <a class="text-decoration-none text-muted small" href="#">Persol</a>
+            <a class="text-decoration-none text-muted small" href="#">Pugnale</a>
+          </div>
+        </div>
+
+        <div class="col">
+          <h6 class="text-dark fw-bold text-uppercase pb-2 mb-3 border-bottom border-dark border-opacity-25" style="font-size: 0.85rem; letter-spacing: 2px;">R — Z</h6>
+          <div class="d-flex flex-column gap-2">
+            <a class="text-decoration-none text-muted small" href="#">Rigards</a>
+            <a class="text-decoration-none text-muted small" href="#">Ray-Ban</a>
+            <a class="text-decoration-none text-muted small" href="#">Ray-Ban Meta</a>
+            <a class="text-decoration-none text-muted small" href="#">Sato</a>
+            <a class="text-decoration-none text-muted small" href="#">Swarovski</a>
+            <a class="text-decoration-none text-muted small" href="#">Tag Heuer</a>
+            <a class="text-decoration-none text-muted small" href="#">Tom Ford</a>
+            <a class="text-decoration-none text-muted small" href="#">Vava</a>
+            <a class="text-decoration-none text-muted small" href="#">Vakay</a>
+            <a class="text-decoration-none text-muted small" href="#">Valentino</a>
+            <a class="text-decoration-none text-muted small" href="#">Versace</a>
+            <a class="text-decoration-none text-muted small" href="#">Vogue</a>
+            <a class="text-decoration-none text-muted small" href="#">Zilli</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</li>
+
+      <li class="nav-item px-2"><a class="nav-link text-dark fw-bold" href="/website-task/sale-page.html">SALE</a></li>
+      <li class="nav-item px-2"><a class="nav-link text-dark fw-bold" href="/website-task/collectors.html" style="white-space: nowrap;">COLLECTOR'S EDITION</a></li>
+<style>
+      .dropdown-menu{
+background-color: #f2eada;
+}
+  </style>
+
+      <li class="nav-item dropdown px-2"> 
+            <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" data-bs-toggle="dropdown">SUNGLASSES</a>
+            <ul class="dropdown-menu border-0 shadow-sm">
+              <li><a class="dropdown-item" href="#">ALL Sunglasses</a></li>
+              <li><a class="dropdown-item" href="#">Best Sellers</a></li>
+                            <li><a class="dropdown-item" href="#">Men</a></li>
+              <li><a class="dropdown-item" href="#">women</a></li>
+                            <li><a class="dropdown-item" href="#">Unisex</a></li>
+              <li><a class="dropdown-item" href="#">Featured styles</a></li>
+                            <li><a class="dropdown-item" href="#">Top brands</a></li>
+            </ul>
+      </li>
+
+      <li class="nav-item dropdown px-2"> 
+            <a class="nav-link dropdown-toggle text-dark fw-bold" href="#" data-bs-toggle="dropdown">OPTICALS</a>
+            <ul class="dropdown-menu border-0 shadow-sm">
+              <li><a class="dropdown-item" href="#">New Arrivals</a></li>
+              <li><a class="dropdown-item" href="#">Best Sellers</a></li>
+                            <li><a class="dropdown-item" href="#">New Arrivals</a></li>
+              <li><a class="dropdown-item" href="#">Best Sellers</a></li>
+                            <li><a class="dropdown-item" href="#">New Arrivals</a></li>
+              <li><a class="dropdown-item" href="#">Best Sellers</a></li>
+                            <li><a class="dropdown-item" href="#">New Arrivals</a></li>
+              <li><a class="dropdown-item" href="#">Best Sellers</a></li>
+                            <li><a class="dropdown-item" href="#">New Arrivals</a></li>
+              <li><a class="dropdown-item" href="#">Best Sellers</a></li>
+            </ul>
+      </li>
+
+      <li class="nav-item"><a class="nav-link text-dark fw-bold" href="/website-task/our-story.html"  style="white-space: nowrap;">OUR STORY</a></li>
+      <li class="nav-item px-2"><a class="nav-link text-dark fw-bold" href="/website-task/page6-0ur-boutique.html" style="white-space: nowrap;">OUR BOTIQUES</a></li>
+
+     <li class="nav-item dropdown px-2">
+  <a class="nav-link dropdown-toggle text-dark fw-bold d-flex align-items-center gap-2" 
+     href="#" 
+     id="currencyDropdown" 
+     role="button" 
+     data-bs-toggle="dropdown" 
+     aria-expanded="false">
+    <img src="/Website-image/india.png" class="flag-img" alt="INR" style="width: 20px; height: auto;">
+    INR
+  </a>
+
+  <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm p-2" aria-labelledby="currencyDropdown" style="background-color: #f9f4eb;">
+      
+    <li>
+      <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-muted small" href="#">
+        <img src="/Website-image/united-states-of-america.png" class="flag-img" alt="USD" style="width: 20px; height: auto;"> 
+        US DOLLAR
+      </a>
+    </li>
+
+    <li>
+      <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-muted small" href="#">
+        <img src="/Website-image/european-union.png" class="flag-img" alt="EUR" style="width: 20px; height: auto;"> 
+        EURO
+      </a>
+    </li>
+      
+    <li>
+      <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-muted small" href="#">
+        <img src="/Website-image/british-virgin-islands.png" class="flag-img" alt="GBP" style="width: 20px; height: auto;"> 
+        BRITISH POUND
+      </a>
+    </li>
+  
+    <li>
+      <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-muted small" href="#">
+        <img src="/Website-image/canada.png" class="flag-img" alt="CAD" style="width: 20px; height: auto;"> 
+        CANADIAN DOLLAR
+      </a>
+    </li>
+  
+    <li>
+      <a class="dropdown-item d-flex align-items-center gap-2 py-2 text-muted small" href="#">
+        <img src="/Website-image/afg.png" class="flag-img" alt="AFN" style="width: 20px; height: auto;"> 
+        AFGHAN AFGHANI
+      </a>
+    </li>
+  </ul>
+</li>
+
+<div>
+  <div class="icon">
+    <a href="/website-task/page2.html" class="text-dark"><i class="bi bi-person"></i></a>
+  </div>
+</div>
+
+<input type="checkbox" id="cart-toggle" class="cart-checkbox-hidden" style="display: none;">
+
+<div class="icon-btn">
+  <label for="cart-toggle" class="text-dark cursor-pointer">
+    <i class="bi bi-cart"></i>
+  </label>
+</div>
+
+<label for="cart-toggle" class="cart-overlay"></label>
+<div class="custom-cart-sidebar d-flex flex-column" style="text-align:center;">
+<div class="sidebar-header d-flex align-items-center justify-content-center p-3 border-bottom position-relative border-dark">
+    <h5 class="m-0 italic fw-bold">YOUR CART</h5>
+    <label for="cart-toggle" class="close-icon pe-3 position-absolute end-0" style="cursor: pointer;">✕</label>
+</div>
+    
+<div class="sidebar-body p-4 text-center">
+    <i class="bi bi-bag-x mb-5 d-block" style="font-size: 10rem; color: #6b2920;"></i>
+    <p style="color: #402a20;">Your Cart Is Currently Empty.</p>
+    
+    <a href="3rd-product-page.html" class="btn btn-dark w-100 mt-3" style="background-color: #18271d; border-radius: 0;">
+        CONTINUE SHOPPING
+    </a>
+</div>
+</div>
+</nav>
+<!-- ----------------basket icon form----------------- -->
+
+
+<div class="container text-center mt-4 mb-3">
+    <h3 class="display-4 fw-bold" style="color: #402a20;">Balenciaga</h3>
+</div>
+<div class="container w-75 mt-4">
+  <div class="d-flex align-items-center justify-content-between position-relative rounded-pill bg-white px-3" 
+       style="height: 58px; border: 1px solid #ced4da;">
+    
+    <i class="bi bi-search text-muted position-absolute top-50 translate-middle-y" 
+       style="left: 25px; z-index: 5; pointer-events: none;"></i>
+
+    <div class="form-floating flex-grow-1 h-100">
+      <input 
+        type="text" 
+        class="form-control border-0 bg-transparent h-100 shadow-none" 
+        id="floatingInput" 
+        placeholder="Search Products..."
+        style="padding-left: 3rem !important;"
+      >
+      <label for="floatingInput" style="padding-left: 3rem; background: transparent;">Search Products...</label>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 flex-shrink-0 ms-2" style="z-index: 5;">
+      
+      <div class="dropdown">
+        <span class="dropdown-toggle d-flex align-items-center gap-1 text-dark" data-bs-toggle="dropdown" style="cursor: pointer; font-size: 14px; font-weight: 500; user-select: none;">
+          <i class="bi bi-sort-down fs-5"></i> Sort by
+        </span>
+        <ul class="dropdown-menu border-dark shadow-sm" style="border-radius: 0;">
+          <li><a class="dropdown-item" href="#">Newest First</a></li>
+          <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+          <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+        </ul>
+      </div>
+
+      <div style="height: 24px; width: 1px; background-color: #bcbcbc;"></div>
+
+      <div class="d-flex align-items-center m-0 text-dark" 
+           data-bs-toggle="offcanvas" 
+           data-bs-target="#filterSidebar" 
+           style="cursor: pointer; font-size: 14px; font-weight: 500; user-select: none;">
+        <i class="bi bi-sliders2 me-2 fs-5"></i>
+        <span>Filter</span>
+      </div>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="filterSidebar" aria-labelledby="filterSidebarLabel" style="width: 400px; font-family: 'Playfair Display', Georgia, serif;">
+  
+  <div class="offcanvas-header bg-black text-white py-3 position-relative">
+    <h5 class="offcanvas-title mx-auto fs-4 fw-normal" id="filterSidebarLabel" style="letter-spacing: 1px;">Filter</h5>
+    <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3" data-bs-dismiss="offcanvas" aria-label="Close" style="box-shadow: none;"></button>
+  </div>
+
+  <div class="offcanvas-body p-0 d-flex flex-column justify-content-between">
+    
+    <div class="accordion accordion-flush" id="filterAccordion">
+      
+      <div class="accordion-item border-bottom">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed py-4 fs-3 text-dark bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseType">
+            Type
+          </button>
+        </h2>
+        <div id="collapseType" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+          <div class="accordion-body py-2 px-4 text-muted">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="t1"><label class="form-check-label ms-2" for="t1">Sunglasses</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="t2"><label class="form-check-label ms-2" for="t2">Frames</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-bottom">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed py-4 fs-3 text-dark bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseShape">
+            Shape
+          </button>
+        </h2>
+        <div id="collapseShape" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+          <div class="accordion-body py-2 px-4 text-muted">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="s1"><label class="form-check-label ms-2" for="s1">Aviator</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="s2"><label class="form-check-label ms-2" for="s2">Square</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-bottom">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed py-4 fs-3 text-dark bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMaterial">
+            Material
+          </button>
+        </h2>
+        <div id="collapseMaterial" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+          <div class="accordion-body py-2 px-4 text-muted">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="m1"><label class="form-check-label ms-2" for="m1">Metal</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="m2"><label class="form-check-label ms-2" for="m2">Acetate</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-bottom">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed py-4 fs-3 text-dark bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGender">
+            Gender
+          </button>
+        </h2>
+        <div id="collapseGender" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+          <div class="accordion-body py-2 px-4 text-muted">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="g1"><label class="form-check-label ms-2" for="g1">Men</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="g2"><label class="form-check-label ms-2" for="g2">Women</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-bottom">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed py-4 fs-3 text-dark bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBrands">
+            Brands
+          </button>
+        </h2>
+        <div id="collapseBrands" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+          <div class="accordion-body py-2 px-4 text-muted">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="b1"><label class="form-check-label ms-2" for="b1">Ray-Ban</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="b2"><label class="form-check-label ms-2" for="b2">Prada</label></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item border-bottom">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed py-4 fs-3 text-dark bg-transparent shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseColor">
+            Color
+          </button>
+        </h2>
+        <div id="collapseColor" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+          <div class="accordion-body py-2 px-4 text-muted">
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="c1"><label class="form-check-label ms-2" for="c1">Black</label></div>
+            <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="c2"><label class="form-check-label ms-2" for="c2">Gold</label></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="p-3 bg-white border-top">
+      <button type="button" class="btn w-100 py-3 fw-bold fs-5 rounded-0" style="background-color: #e0e0e0; color: #ffffff; letter-spacing: 1px;" data-bs-dismiss="offcanvas">
+        Apply
+      </button>
+    </div>
+
+  </div>
+</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="d-flex flex-wrap justify-content-center gap-5 p-5">
+  
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/7e/ad/8c/7ead8c3ea39cdf8cf713fd56698830cc.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/30/10/a3/3010a3f74175a74cfd2410e314b2baf7.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/18/e3/6b/18e36bbf25b47eff98a6ee92c6e67572.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/61/59/4e/61594e48885fe5f99a46bf52c282e803.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+    <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/1200x/1b/d5/37/1bd537377b70a1b8ca90b17b363521d7.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/1200x/11/31/44/1131447734f13ac5321f12a642636b9d.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/1200x/77/b1/9a/77b19ab5bc8701a7b1cff2f871e5a958.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/736x/0d/7a/76/0d7a7631cc4e625d76b2fe51031807bd.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+    <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/7e/ad/8c/7ead8c3ea39cdf8cf713fd56698830cc.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/30/10/a3/3010a3f74175a74cfd2410e314b2baf7.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/18/e3/6b/18e36bbf25b47eff98a6ee92c6e67572.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i1-c.pinimg.com/1200x/61/59/4e/61594e48885fe5f99a46bf52c282e803.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+    <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/1200x/1b/d5/37/1bd537377b70a1b8ca90b17b363521d7.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/1200x/11/31/44/1131447734f13ac5321f12a642636b9d.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/736x/0d/7a/76/0d7a7631cc4e625d76b2fe51031807bd.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm" style="width: 18rem; background-color: #f9f4eb;">
+    <div class="position-relative">
+      <a href="#">
+        <img src="https://i.pinimg.com/736x/0d/7a/76/0d7a7631cc4e625d76b2fe51031807bd.jpg" class="card-img-top p-3" alt="Product">
+      </a>
+      <span class="badge position-absolute top-0 start-0  px-3 py-2" style="background-color: #644233;">SAVE 5%</span>
+    </div>
+    <div class="card-body text-center">
+      <p class="mb-1 text-muted">Johnson & Johnson</p>
+      <h5 class="fw-bold">ACUVUE 2</h5>
+      <p class="text-success mb-0">₹1,513.35 <span class="text-decoration-line-through text-danger small">₹1,593.00</span></p>
+    </div>
+  </div>
+</div>
+
+<nav aria-label="Product navigation" style="position: relative; top: -50px;">
+  <ul class="pagination justify-content-center px-5">
+    <li class="page-item disabled">
+<li class="page-item">
+  <a class="page-link" href="/website-task/PAGE1.html" style="color: #402a20; font-weight: 500; transition: 0.3s;">
+    <i class="bi bi-chevron-left"></i> Previous
+  </a>
+</li>
+    </li>
+    
+    <li class="page-item active"><a class="page-link" href="#" style="background-color: #402a20; border-color: #402a20;">1</a></li>
+    <li class="page-item"><a class="page-link" href="/website-task/2nd-product-page.html" style="color: #402a20;">2</a></li>
+    <li class="page-item"><a class="page-link" href="#" style="color: #402a20;">3</a></li>    
+    <li class="page-item disabled"><a class="page-link" href="#">...</a></li>
+    
+    <li class="page-item"><a class="page-link" href="#" style="color: #402a20;">500</a></li>
+    
+    <li class="page-item">
+      <a class="page-link" href="/website-task/2nd-product-page.html" style="color: #402a20; font-weight: 500; transition: 0.3s;">
+        Next <i class="bi bi-chevron-right"></i>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="marquee-container mt-5 mb-4" style="background-color: #402a20; overflow: hidden; white-space: nowrap; padding: 35px 0; border-top: 1px solid #644233; border-bottom: 1px solid #644233;">
+  
+  <div class="marquee-content" style="display: inline-block; animation: scroll-left 15s linear infinite;">
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+    <span class="marquee-text">THE WORLD'S FINEST EYEWEAR • </span>
+  </div>
+</div>
+
+<style>
+.marquee-text {
+  color: #f9f4eb; 
+  font-family: 'Serif', 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 4px;
+  padding-right: 50px;
+  text-transform: uppercase;
+}
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+</style>
+<footer style="background-color: #402a20; color: #f9f4eb; padding: 60px 0 30px 0; font-family: Georgia, 'Times New Roman', Times, serif; width: 100%;">
+  <div class="container-fluid px-lg-5">
+    <div class="row ">
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-4" style="letter-spacing: 2px;">DAYAL OPTICALS</h5>
+        <p class="small" style="opacity: 0.8; line-height: 1.8;">
+          Experience luxury eyewear with our curated collection of international brands. Quality and authenticity since our inception.
+        </p>
+        <div class="mt-4">
+          <label class="small mb-2 d-block">SUBSCRIBE FOR UPDATES</label>
+<div class="input-group mb-3" style="display: flex; align-items: stretch; width: 100%;">
+  <input 
+    type="email" 
+    class=" border-secondary bg-transparent form-control py-2" style="position: relative; left: 1px;" 
+    placeholder="Email Address" 
+    style="border-radius: 0; color: white !important; flex: 1; min-width: 0; margin-right: 0;" 
+    required
+  ><button class="btn btn-outline-light" type="submit" style="border-radius: 0; margin-left: 0; border-left: 0;">JOIN</button>
+</div>
+<style>
+  .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+    .form-control:focus {
+    background-color: transparent;
+    color: white;
+    box-shadow: none;
+    border-color: #f9f4eb;
+  }
+  
+</style>
+        </div>
+      </div>
+
+      <div class="col-md-2 mb-4 px-md-4">
+        <h6 class="fw-bold mb-1 text-uppercase small" style="letter-spacing: 1px;">Company</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">About Us</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Store Locator</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Blogs</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Authenticity & Warranty</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Work with us</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">FAQs</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-1">
+        <h6 class="fw-bold mb-1 text-uppercase small" style="letter-spacing: 1px;">Policies</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Refund Policy</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Shipping Policy</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Terms & Conditions</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Privacy Policy</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Exchange & Return</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-2 mb-1">
+        <h6 class="fw-bold mb-1 text-uppercase small" style="letter-spacing: 1px;">Top Brands</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Gucci</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Ray-Ban</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Oakley</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Prada</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">Burberry</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light opacity-75 hover-opacity">David Beckham</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6 class="fw-bold mb-4 text-uppercase small" style="letter-spacing: 1px;">Contact Us</h6>
+        <div class="small opacity-75 mb-4">
+          <p class="mb-1"><i class="bi bi-telephone me-2"></i> Delhi: +91 9310106605</p>
+          <p class="mb-1"><i class="bi bi-telephone me-2"></i> Mumbai: +91 9205425544</p>
+          <p class="mb-1"><i class="bi bi-telephone me-2"></i> Gurugram: +91 9310100915</p>
+          <p class="mb-3"><i class="bi bi-headset me-2"></i> Care: +91 9354651521</p>
+          <p class="mb-0"><i class="bi bi-envelope me-2"></i> info@dayalopticalsindia.com</p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="mt-5 mb-4 border-secondary opacity-25">
+
+    <div class="row align-items-center small opacity-50">
+      <div class="col-md-6 text-center text-md-start">
+        © 2026 Dayal Opticals, All rights reserved.
+      </div>
+      <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+        <span class="me-3">Language: English</span>
+        <i class="bi bi-facebook me-2"></i>
+        <i class="bi bi-instagram me-2"></i>
+        <i class="bi bi-youtube"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+</header>
+</body>
+</html>
