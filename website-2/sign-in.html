@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: url('https://i.pinimg.com/1200x/10/56/66/105666419226b5e7214114f64bac47a3.jpg') center/cover no-repeat;
+        }
+
+        .dark-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.70);
+        }
+
+        .form-control {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 12px 15px;
+        }
+
+        .form-control:focus {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #808080;
+        }
+
+        .btn-brand {
+            background-color: #e31c23;
+            border-color: #e31c23;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .btn-brand:hover {
+            background-color: #c91820;
+            color: #fff;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icon:hover {
+            background: rgba(227, 28, 35, 0.3);
+            color: #ff3d3d;
+        }
+    </style>
+</head>
+<body class="m-0 p-0">
+
+    <div class="hero-section">
+
+        <div class="dark-overlay"></div>
+
+        <div class="position-relative d-flex align-items-center justify-content-center min-vh-100" style="z-index: 2;">
+            <div class="w-100 px-3" style="max-width: 450px;">
+
+                <h1 class="text-white text-center fw-semibold mb-4">Sign In</h1>
+
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">Email</label>
+                    <input type="email" class="form-control" placeholder="Enter your email">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label text-secondary small">Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password">
+                </div>
+
+                <div class="text-end mb-4">
+                    <a href="#" class="text-white small text-decoration-none">Forgot Password?</a>
+                </div>
+
+                <a href="/website-2/home-page.html" class="btn btn-brand w-100 py-3 mb-4">Login</a>
+
+                <div class="d-flex align-items-center mb-4">
+                    <hr class="flex-grow-1" style="border-color: rgba(255,255,255,0.2);">
+                    <span class="text-secondary small px-3">Or</span>
+                    <hr class="flex-grow-1" style="border-color: rgba(255,255,255,0.2);">
+                </div>
+
+                <p class="text-center text-secondary small mb-3">Connect Via Social Networks</p>
+                <div class="d-flex justify-content-center gap-4">
+                    <a href="#" class="social-icon text-decoration-none"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon text-decoration-none"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="social-icon text-decoration-none"><i class="bi bi-google"></i></a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - SipHouse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <style>
+    :root {
+      --primary-color: #8A2D3B;
+      --accent-color: #D4A574;
+      --light-bg: #F5F1E8;
+      --dark-text: #5C4A48;
+      --white-bg: #FFFFFF;
+    }
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--dark-text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: var(--white-bg);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      color: var(--primary-color) !important;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .nav-link {
+      color: var(--dark-text) !important;
+      margin: 0 10px;
+      transition: color 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary-color) !important;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-color), #B54158);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+
+    .section-padding {
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      color: var(--primary-color);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--accent-color);
+      font-size: 1rem;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background-color: var(--primary-color);
+      margin: 15px auto 25px;
+    }
+
+    .story-image {
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      transition: transform 0.3s;
+      width: 100%;
+      height: auto;
+    }
+
+    .story-image:hover {
+      transform: translateY(-5px);
+    }
+
+    .story-text h3 {
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .story-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .value-card {
+      background: var(--white-bg);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .value-icon {
+      width: 60px;
+      height: 60px;
+      background-color: var(--light-bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-color);
+      font-size: 1.8rem;
+      margin: 0 auto 20px;
+    }
+
+    .value-card h5 {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .value-card p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Features Section */
+    .features-section {
+      background-color: var(--light-bg);
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      margin-bottom: 25px;
+    }
+
+    .feature-icon {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      flex-shrink: 0;
+      width: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-content h5 {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--dark-text);
+      font-size: 1.1rem;
+    }
+
+    .feature-content p {
+      margin: 0;
+      line-height: 1.6;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .team-member {
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .team-member:hover {
+      transform: translateY(-5px);
+    }
+
+    .team-member-image {
+      width: 150px;
+      height: 150px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin: 0 auto 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .team-member h5 {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 1.1rem;
+    }
+
+    .team-member .role {
+      color: var(--accent-color);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .team-member .bio {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .cta-section {
+      padding: 60px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary-color), #B54158);
+      color: white;
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .cta-section p {
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+    }
+
+    .btn-cta {
+      background-color: white;
+      color: var(--primary-color);
+      padding: 12px 35px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      color: var(--primary-color);
+    }
+
+    footer {
+      background-color: white;
+      border-top: 1px solid #e0e0e0;
+      padding: 40px 0 20px;
+      color: var(--dark-text);
+    }
+
+    footer a {
+      color: var(--dark-text);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 50px 20px;
+      }
+
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .story-text h3 {
+        font-size: 1.4rem;
+      }
+
+      .cta-section h2 {
+        font-size: 1.6rem;
+      }
+
+      .btn-cta {
+        display: block;
+        width: 100%;
+        max-width: 300px;
+        margin: 10px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🥃 SipHouse</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/website-2/home-page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/website-2/shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/website-2/about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/website-2/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <h1>Our Story</h1>
+      <p>Crafting Premium Spirits for Connoisseurs Worldwide</p>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <img src="https://i.pinimg.com/1200x/4c/67/72/4c67723515dd2cb9dd21beda891ee8b8.jpg" alt="SipHouse Heritage" class="story-image">
+        </div>
+        <div class="col-lg-6 story-text">
+          <h3>Who We Are</h3>
+          <p>Founded in 2015, SipHouse has been dedicated to bringing the finest premium spirits to discerning customers across the globe. Our journey began with a simple mission: to make luxury spirits accessible to everyone who appreciates quality.</p>
+          <p>What started as a small boutique has grown into a trusted destination for premium scotch, gin, whiskey, and other distilled spirits. We carefully curate our collection from renowned distilleries and craft producers worldwide.</p>
+          <p>At SipHouse, we don't just sell spirits – we share stories. Every bottle tells a tale of tradition, craftsmanship, and passion. We believe that great spirits should be experienced, celebrated, and enjoyed with those who matter most.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding" style="background-color: var(--white-bg);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Our Mission & Values</h2>
+        <div class="divider"></div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="bi bi-target"></i>
+            </div>
+            <h5>Our Mission</h5>
+            <p>To deliver exceptional spirits that elevate moments, inspire conversations, and create lasting memories with authentic flavors and uncompromising quality.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <h5>Quality First</h5>
+            <p>We meticulously select every product. Our team of experts ensures each spirit meets our stringent quality standards and brings true value to your collection.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <h5>Community</h5>
+            <p>We're more than a retailer – we're a community of spirit enthusiasts who celebrate craftsmanship, tradition, and the joy of discovering new flavors.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="bi bi-leaf"></i>
+            </div>
+            <h5>Sustainability</h5>
+            <p>We're committed to environmental responsibility through sustainable sourcing practices and eco-friendly packaging for future generations.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="bi bi-lightbulb-fill"></i>
+            </div>
+            <h5>Innovation</h5>
+            <p>Constantly evolving to bring you the latest in premium spirits, craft techniques, and exclusive limited editions from around the world.</p>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h5>Trust & Integrity</h5>
+            <p>Transparency and honesty guide every interaction. You can trust that you're getting genuine products at fair prices backed by our guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding features-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Why Choose SipHouse?</h2>
+        <div class="divider"></div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="bi bi-award"></i>
+            </div>
+            <div class="feature-content">
+              <h5>Curated Selection</h5>
+              <p>Every product is handpicked by our team of experienced sommeliers and spirits experts to ensure excellence.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="bi bi-truck"></i>
+            </div>
+            <div class="feature-content">
+              <h5>Fast & Secure Delivery</h5>
+              <p>We ensure your spirits arrive safely and quickly with professional handling and tracking every step of the way.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="bi bi-lock-fill"></i>
+            </div>
+            <div class="feature-content">
+              <h5>100% Authentic</h5>
+              <p>Every bottle is verified for authenticity. We guarantee you're getting genuine spirits from authorized sources.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="bi bi-headset"></i>
+            </div>
+            <div class="feature-content">
+              <h5>Expert Support</h5>
+              <p>Our knowledgeable team is ready to help you find the perfect spirit with personalized recommendations and guidance.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="feature-content">
+              <h5>Great Value</h5>
+              <p>Competitive pricing and regular exclusive deals ensure you get premium quality at the best possible prices.</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon">
+              <i class="bi bi-arrow-counterclockwise"></i>
+            </div>
+            <div class="feature-content">
+              <h5>Hassle-Free Returns</h5>
+              <p>Not satisfied? Our simple return policy gives you peace of mind with every purchase.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-padding" style="background-color: var(--white-bg);">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title">Meet Our Team</h2>
+        <div class="divider"></div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="team-member">
+            <img src="https://i.pinimg.com/736x/6d/2b/42/6d2b42e4b8ab3c5b47c5e08f3b3e3f3e.jpg" alt="Founder" class="team-member-image">
+            <h5>Alexander Price</h5>
+            <div class="role">Founder & CEO</div>
+            <div class="bio">A passionate spirit connoisseur with 20+ years of industry experience.</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="team-member">
+            <img src="https://i.pinimg.com/736x/7a/3c/51/7a3c51b8d2e5f4c6b7e8f9g0h1i2j3k4.jpg" alt="Master Sommelier" class="team-member-image">
+            <h5>James Mitchell</h5>
+            <div class="role">Master Sommelier</div>
+            <div class="bio">Expert in spirits tasting and curation with international certifications.</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="team-member">
+            <img src="https://i.pinimg.com/736x/8b/4d/62/8b4d62c9d3f6e7h8i9j0k1l2m3n4o5p6.jpg" alt="Operations Head" class="team-member-image">
+            <h5>Sarah Williams</h5>
+            <div class="role">Operations Manager</div>
+            <div class="bio">Ensures seamless delivery and exceptional customer service experience.</div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="team-member">
+            <img src="https://i.pinimg.com/736x/9c/5e/73/9c5e73d0a4g7f8h9i0j1k2l3m4n5o6p7.jpg" alt="Brand Ambassador" class="team-member-image">
+            <h5>Michael Chen</h5>
+            <div class="role">Brand Ambassador</div>
+            <div class="bio">Connects with our community and shares the SipHouse story worldwide.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Discover Your Perfect Spirit?</h2>
+      <p>Explore our curated collection and find the finest spirits for every occasion</p>
+      <div>
+        <a href="shop.html" class="btn-cta">Shop Now</a>
+        <a href="contact.html" class="btn-cta">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-12 col-md-6 col-lg-3">
+          <h5 style="color: var(--primary-color);">🥃 SipHouse</h5>
+          <p class="small text-muted">Your premium spirits destination with exceptional quality and service.</p>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="/website-2/home-page.html">Home</a></li>
+            <li class="mb-2"><a href="/website-2/shop.html">Shop</a></li>
+            <li class="mb-2"><a href="/website-2/about.html">About Us</a></li>
+            <li><a href="/website-2/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold mb-3">Categories</h6>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="shop.html">Scotch</a></li>
+            <li class="mb-2"><a href="shop.html">Gin</a></li>
+            <li class="mb-2"><a href="shop.html">Whiskey</a></li>
+            <li><a href="shop.html">Premium Spirits</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Contact Info</h6>
+          <p class="small text-muted mb-2">
+            <i class="bi bi-telephone me-2" style="color: var(--primary-color);"></i>
+            +91 98765 43210
+          </p>
+          <p class="small text-muted">
+            <i class="bi bi-envelope me-2" style="color: var(--primary-color);"></i>
+            hello@siphouse.com
+          </p>
+        </div>
+      </div>
+
+      <hr>
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start">
+          <p class="small text-muted mb-0">&copy; 2026 SipHouse. All rights reserved.</p>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end mt-3 mt-md-0">
+          <a href="#" class="small text-decoration-none me-3">Privacy Policy</a>
+          <a href="#" class="small text-decoration-none me-3">Terms of Service</a>
+          <a href="#" class="small text-decoration-none">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

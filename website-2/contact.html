@@ -1,0 +1,423 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - SipHouse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <style>
+    body {
+      background-color: #fcfbf8;
+      color: #5C4A48;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      color: #8A2D3B !important;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .nav-link {
+      color: #5C4A48 !important;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #8A2D3B !important;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #8A2D3B, #D4A574);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero-section h1 {
+      font-weight: 800;
+      margin-bottom: 15px;
+      font-size: 2.5rem;
+    }
+
+    .hero-section p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      opacity: 0.95;
+    }
+
+    .contact-form {
+      background-color: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #5C4A48;
+      margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 10px 15px;
+      transition: border-color 0.3s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #8A2D3B;
+      box-shadow: 0 0 0 0.15rem rgba(138, 45, 59, 0.1);
+    }
+
+    .btn-submit {
+      background-color: #8A2D3B;
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .btn-submit:hover {
+      background-color: #69202d;
+      color: white;
+    }
+
+    .info-card {
+      background-color: #F7EFE8;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 1px solid #e0e0e0;
+      transition: transform 0.3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .info-card i {
+      font-size: 2rem;
+      color: #8A2D3B;
+      margin-bottom: 15px;
+    }
+
+    .info-card h5 {
+      color: #8A2D3B;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      color: #5C4A48;
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .features-box {
+      background-color: #F7EFE8;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .feature-item {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .feature-item i {
+      color: #8A2D3B;
+      font-size: 1.5rem;
+      margin-top: 5px;
+    }
+
+    .feature-item h6 {
+      color: #8A2D3B;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .feature-item p {
+      color: #5C4A48;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background-color: white;
+      border-top: 1px solid #e0e0e0;
+      padding: 30px 0;
+      color: #5C4A48;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #5C4A48;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover {
+      color: #8A2D3B;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 40px 20px;
+      }
+
+      .hero-section h1 {
+        font-size: 1.8rem;
+      }
+
+      .contact-form {
+        padding: 25px;
+      }
+
+      .info-card {
+        margin-bottom: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🥃 SipHouse</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/website-2/home-page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/website-2/shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="/website-2/about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/website-2/contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <h1>Get in Touch with Us</h1>
+      <p>Have questions? We'd love to hear from you. Our team is here to help with any inquiries.</p>
+    </div>
+  </section>
+
+  <main class="container py-5">
+    <div class="row g-4">
+
+      <div class="col-lg-7">
+        <div class="contact-form">
+          <h2 class="mb-4">Send us a Message</h2>
+          <form id="contactForm">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="+1 (555) 000-0000">
+              </div>
+              <div class="col-md-6">
+                <label for="subject" class="form-label">Subject</label>
+                <select class="form-select" id="subject" required>
+                  <option selected>Choose a subject</option>
+                  <option>Order Support</option>
+                  <option>Product Inquiry</option>
+                  <option>Partnership</option>
+                  <option>Feedback</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+            </div>
+
+            <div class="text-end">
+              <button type="submit" class="btn btn-submit">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="info-card">
+          <i class="bi bi-telephone"></i>
+          <h5>Call Us</h5>
+          <p>+1 (555) 123-4567</p>
+        </div>
+
+        <div class="info-card">
+          <i class="bi bi-envelope"></i>
+          <h5>Email Us</h5>
+          <p>hello@siphouse.com</p>
+        </div>
+
+        <div class="info-card">
+          <i class="bi bi-geo-alt"></i>
+          <h5>Visit Us</h5>
+          <p>123 Main Street, New York, NY 10001</p>
+        </div>
+
+        <div class="features-box">
+          <h5 class="mb-3">Why Choose Us</h5>
+          
+          <div class="feature-item">
+            <i class="bi bi-clock"></i>
+            <div>
+              <h6>Quick Response</h6>
+              <p>We respond within 24 business hours</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <i class="bi bi-shield-check"></i>
+            <div>
+              <h6>Secure & Safe</h6>
+              <p>Your information is completely secure</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <i class="bi bi-star"></i>
+            <div>
+              <h6>Expert Support</h6>
+              <p>Our team is knowledgeable and friendly</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <i class="bi bi-gift"></i>
+            <div>
+              <h6>Special Requests</h6>
+              <p>We help with custom orders and gifts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="py-5" style="background-color: #F7EFE8;">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h3 class="mb-3">Business Hours</h3>
+          <p class="mb-3">Visit us or get in touch during our office hours:</p>
+          <ul class="list-unstyled">
+            <li class="mb-2"><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM</li>
+            <li class="mb-2"><strong>Saturday:</strong> 10:00 AM - 4:00 PM</li>
+            <li><strong>Sunday:</strong> Closed</li>
+          </ul>
+        </div>
+        <div class="col-lg-6 text-center">
+          <p style="color: #8A2D3B; font-weight: bold; font-size: 1.1rem;">
+            Need immediate help? <br>
+            Use our live chat on the website!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-white mt-5 pt-5 pb-3 border-top">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12 col-md-4">
+          <h5 class="fw-bold mb-3" style="color: #8A2D3B; font-family: Georgia, serif;">🥃 SipHouse</h5>
+          <p class="text-muted small">Your one-stop destination for premium spirits — right to your door.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-dark fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-dark fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-dark fs-5"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h6 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/index.html" class="text-muted text-decoration-none small">Home</a></li>
+            <li class="mb-2"><a href="/website-2/shop.html" class="text-muted text-decoration-none small">Shop</a></li>
+            <li class="mb-2"><a href="/website-2/about.html" class="text-muted text-decoration-none small">About Us</a></li>
+            <li class="mb-2"><a href="/website-2/contact.html" class="text-muted text-decoration-none small">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h6 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Categories</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/website-2/scotch.html" class="text-muted text-decoration-none small">Scotch</a></li>
+            <li class="mb-2"><a href="/website-2/gin.html" class="text-muted text-decoration-none small">Gin</a></li>
+            <li class="mb-2"><a href="/website-2/whiskey.html" class="text-muted text-decoration-none small">Whiskey</a></li>
+            <li class="mb-2"><a href="/website-2/distilled.html" class="text-muted text-decoration-none small">Distilled</a></li>
+            <li class="mb-2"><a href="/website-2/un-disttled.html" class="text-muted text-decoration-none small">Un-Distilled</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h6 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Contact Us</h6>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-2" style="color: #8A2D3B;"></i>123 Spirits Lane, Mumbai, India</p>
+          <p class="text-muted small mb-2"><i class="bi bi-envelope me-2" style="color: #8A2D3B;"></i>hello@siphouse.com</p>
+          <p class="text-muted small mb-3"><i class="bi bi-telephone me-2" style="color: #8A2D3B;"></i>+91 98765 43210</p>
+          <p class="fw-bold small mb-2">Subscribe for offers</p>
+          <div class="input-group">
+            <input type="email" class="form-control border-dark shadow-none" placeholder="Your email">
+            <button class="btn text-white px-3" style="background-color: #8A2D3B;">Go</button>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="my-4">
+
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start">
+          <p class="text-muted small mb-0">© 2025 SipHouse. All rights reserved.</p>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="text-muted small text-decoration-none me-3">Privacy Policy</a>
+          <a href="#" class="text-muted small text-decoration-none me-3">Terms of Service</a>
+          <a href="#" class="text-muted small text-decoration-none">Refund Policy</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  
+
+</body>
+</html>

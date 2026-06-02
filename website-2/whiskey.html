@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOTCH - SipHouse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    body {
+      background-color: #8A2D3B;
+    }
+
+    .hero-section {
+      position: relative;
+      min-height: 60vh;
+      background: url('/Website-image/Mask Group 2/Mask Group 2@3x.png') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .product-img {
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .flavor-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="/index.html" style="color: #8A2D3B; font-family: Georgia, serif;">🥃 SipHouse</a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-3 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active fw-bold" href="#" style="color: #8A2D3B;">Scotch</a></li>
+          <li class="nav-item"><a class="nav-link" href="/website-2/about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="/website-2/contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <a href="/website-2/wishlist.html" class="text-dark text-decoration-none"><i class="bi bi-heart fs-5"></i></a>
+          <a href="/website-2/scotch-add-to-cart.html" class="text-dark text-decoration-none position-relative">
+            <i class="bi bi-bag fs-5"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-white" style="background-color:#8A2D3B; font-size:0.6rem;">3</span>
+          </a>
+          <a href="/website-2/account.html" class="text-dark text-decoration-none"><i class="bi bi-person fs-5"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Bar -->
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-9">
+        <div class="d-flex align-items-center bg-white rounded-pill px-3 py-2 shadow-sm gap-2">
+          <i class="bi bi-search text-muted"></i>
+          <input type="text" class="form-control border-0 shadow-none bg-transparent" placeholder="Search Products...">
+          <div class="vr mx-1"></div>
+          <div class="dropdown flex-shrink-0">
+            <span class="dropdown-toggle text-dark small" data-bs-toggle="dropdown" style="cursor: pointer;">
+              <i class="bi bi-sort-down"></i> Sort
+            </span>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Newest First</a></li>
+              <li><a class="dropdown-item" href="#">Price: Low to High</a></li>
+              <li><a class="dropdown-item" href="#">Price: High to Low</a></li>
+            </ul>
+          </div>
+          <div class="vr mx-1"></div>
+          <span class="text-dark small flex-shrink-0" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar" style="cursor: pointer;">
+            <i class="bi bi-sliders2"></i> Filter
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="filterSidebar" style="width: 350px;">
+    <div class="offcanvas-header bg-black text-white">
+      <h5 class="offcanvas-title mx-auto">Filter</h5>
+      <button type="button" class="btn-close btn-close-white position-absolute end-0 me-3" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body p-0 d-flex flex-column justify-content-between">
+      <div class="accordion accordion-flush" id="filterAccordion">
+
+        <div class="accordion-item border-bottom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed py-4 fs-5 bg-transparent shadow-none text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseType">Type</button>
+          </h2>
+          <div id="collapseType" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+            <div class="accordion-body">
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="t1"><label class="form-check-label ms-2" for="t1">Scotch</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="t2"><label class="form-check-label ms-2" for="t2">Blended</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-bottom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed py-4 fs-5 bg-transparent shadow-none text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBrands">Brands</button>
+          </h2>
+          <div id="collapseBrands" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+            <div class="accordion-body">
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="b1"><label class="form-check-label ms-2" for="b1">Johnnie Walker</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="b2"><label class="form-check-label ms-2" for="b2">Hendricks</label></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-bottom">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed py-4 fs-5 bg-transparent shadow-none text-dark" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePrice">Price Range</button>
+          </h2>
+          <div id="collapsePrice" class="accordion-collapse collapse" data-bs-parent="#filterAccordion">
+            <div class="accordion-body">
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="p1"><label class="form-check-label ms-2" for="p1">Under ₹5,000</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="p2"><label class="form-check-label ms-2" for="p2">₹5,000 – ₹8,000</label></div>
+              <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="p3"><label class="form-check-label ms-2" for="p3">Above ₹8,000</label></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="p-3">
+        <button class="btn btn-dark w-100 py-3 fw-bold" data-bs-dismiss="offcanvas">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero-section mt-4 d-flex align-items-center">
+    <div class="hero-overlay"></div>
+    <div class="position-relative z-1 p-4 ms-3 ms-md-5">
+      <span class="badge bg-danger mb-2 px-3 py-2">Limited Time Offer</span>
+      <h1 class="text-white fw-bold" style="font-family: Georgia, serif; font-size: clamp(28px, 5vw, 60px);">
+        Finest Scotch <br>Collection
+      </h1>
+      <h4 class="fw-bold" style="color: #ff6b6b;">Upto 50% OFF</h4>
+      <p class="text-white-50 mb-3">Handpicked blends. Delivered to your door.</p>
+      <a href="#products" class="btn btn-warning fw-bold px-4 py-2">Shop Now <i class="bi bi-arrow-down ms-1"></i></a>
+    </div>
+  </div>
+
+  <!-- Stats Strip -->
+  <div class="container-fluid mt-0" style="background-color: #5a1c26;">
+    <div class="container py-3">
+      <div class="row text-center text-white g-2">
+        <div class="col-6 col-md-3">
+          <div class="fw-bold fs-5">500+</div>
+          <small class="text-white-50">Products</small>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fw-bold fs-5">Free</div>
+          <small class="text-white-50">Delivery above ₹999</small>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fw-bold fs-5">100%</div>
+          <small class="text-white-50">Authentic</small>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="fw-bold fs-5">24/7</div>
+          <small class="text-white-50">Support</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Title -->
+  <div id="products" class="container mt-5 text-center">
+    <h2 class="text-white fw-bold" style="font-family: Georgia, serif; font-style: italic;">Whiskey Collection</h2>
+    <p class="text-white-50 mb-4">Explore our premium handpicked whiskey selection</p>
+    <hr class="border-white opacity-25 mb-4">
+  </div>
+
+  <!-- Product Cards -->
+  <div class="container pb-5">
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+
+      <!-- Card 1: Black Label -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/1200x/4c/67/72/4c67723515dd2cb9dd21beda891ee8b8.jpg" class="card-img-top product-img" alt="Black Label">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge bg-dark position-absolute top-0 end-0 m-2">Scotch</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">BLACK LABEL</h6>
+            <p class="text-success fw-bold mb-1">₹4,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #2a2a2a;" data-bs-toggle="modal" data-bs-target="#modal1">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Jameson -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/1200x/e4/12/c5/e412c58765540e2bb67c79a846b1f8fb.jpg" class="card-img-top product-img" alt="Jameson">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: #333e12;">Gin</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">JAMESON</h6>
+            <p class="text-success fw-bold mb-1">₹5,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #333e12;" data-bs-toggle="modal" data-bs-target="#modal2">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Black & White -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/1200x/ff/3e/2e/ff3e2e5339712740f7d6ebfb33d07296.jpg" class="card-img-top product-img" alt="Black and White">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: #a5c147;">Whiskey</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">BLACK & WHITE</h6>
+            <p class="text-success fw-bold mb-1">₹6,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #a5c147;" data-bs-toggle="modal" data-bs-target="#modal3">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Sapphire -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/1200x/b1/c8/66/b1c866bcb5d7beff5d6cece587998a02.jpg" class="card-img-top product-img" alt="Sapphire">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: #56b2c8;">Distilled</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">SAPPHIRE</h6>
+            <p class="text-success fw-bold mb-1">₹7,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #56b2c8;" data-bs-toggle="modal" data-bs-target="#modal4">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5: Red Label -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/736x/7b/9a/7c/7b9a7c87071cb3e440d902fa51b1e1f0.jpg" class="card-img-top product-img" alt="Red Label">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge bg-danger position-absolute top-0 end-0 m-2">Distilled</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">RED LABEL</h6>
+            <p class="text-success fw-bold mb-1">₹7,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #3d0000;" data-bs-toggle="modal" data-bs-target="#modal5">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6: Golden Reserve -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/736x/84/be/91/84be911ff2af88900bd16878723e9367.jpg" class="card-img-top product-img" alt="Golden Reserve">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: #798230;">Distilled</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">GOLDEN RESERVE</h6>
+            <p class="text-success fw-bold mb-1">₹7,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #798230;" data-bs-toggle="modal" data-bs-target="#modal5">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 7: Amber -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/1200x/6b/2d/fe/6b2dfec5a3f7676e53b2da76ca8dde7b.jpg" class="card-img-top product-img" alt="Amber">
+            </a>
+            <span class="badge bg-danger position-absolute top-0 start-0 m-2">SAVE 5%</span>
+            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: #daa970; color: #333;">Distilled</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">AMBER BLEND</h6>
+            <p class="text-success fw-bold mb-1">₹7,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #daa970; color: #333;" data-bs-toggle="modal" data-bs-target="#modal5">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 8: Midnight -->
+      <div class="col">
+        <div class="card border-0 shadow-lg h-100" style="background-color: #f9f4eb; border-radius: 12px; overflow: hidden;">
+          <div class="position-relative">
+            <a href="#">
+              <img src="https://i.pinimg.com/736x/cb/de/9d/cbde9d562e3fa2722d757de693a200f9.jpg" class="card-img-top product-img" alt="Midnight">
+            </a>
+            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">NEW</span>
+            <span class="badge position-absolute top-0 end-0 m-2" style="background-color: #001228;">Dark</span>
+          </div>
+          <div class="card-body text-center">
+            <h6 class="fw-bold mb-1">MIDNIGHT DARK</h6>
+            <p class="text-success fw-bold mb-1">₹7,390.33</p>
+            <small class="text-muted">Available in 3 flavors</small>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <div class="flavor-dot" style="background: #3b2f2f; border: 2px solid white; outline: 1px solid #402a20;"></div>
+              <div class="flavor-dot" style="background: #000;"></div>
+              <div class="flavor-dot" style="background: #7d5a50;"></div>
+            </div>
+            <button class="btn w-100 text-white fw-bold" style="background-color: #001228;" data-bs-toggle="modal" data-bs-target="#modal5">
+              <i class="bi bi-bag-plus me-1"></i> Choose Option
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 9: Hendricks -->
+
+
+    </div>
+  </div>
+
+  <!-- Promo Banner -->
+  <div class="container my-5">
+    <div class="rounded-4 p-4 p-md-5 text-white text-center" style="background: linear-gradient(135deg, #5a1c26, #2a0e10);">
+      <h3 class="fw-bold mb-2">🎁 Get 10% off your first order!</h3>
+      <p class="mb-3 text-white-50">Use code <strong class="text-warning">SIPFIRST10</strong> at checkout</p>
+      <a href="/website-2/scotch-add-to-cart.html" class="btn btn-warning fw-bold px-5 py-2">Shop Now</a>
+    </div>
+  </div>
+
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Modal 1: Black Label -->
+  <div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow" style="background-color: #f9f4eb; border-radius: 12px;">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6 text-center">
+              <img src="https://i.pinimg.com/1200x/4c/67/72/4c67723515dd2cb9dd21beda891ee8b8.jpg" class="img-fluid rounded shadow" style="max-height: 340px; object-fit: cover;" alt="Black Label">
+            </div>
+            <div class="col-12 col-md-6">
+              <small class="text-muted text-uppercase">Scotch</small>
+              <h3 class="fw-bold" style="color: #402a20;">BLACK LABEL</h3>
+              <h4 class="text-success fw-bold">₹4,390.33</h4>
+              <p class="text-secondary small">Premium handcrafted scotch with rich complex flavors and deep dark fruit notes.</p>
+              <p class="fw-bold small text-uppercase mb-2">Select Flavor</p>
+              <div class="d-flex gap-2 mb-3">
+                <div class="flavor-dot border border-2 border-dark" style="background: #3b2f2f;"></div>
+                <div class="flavor-dot" style="background: #000;"></div>
+                <div class="flavor-dot" style="background: #7d5a50;"></div>
+              </div>
+              <div class="input-group mb-3" style="max-width: 120px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center" value="1" readonly>
+                <button class="btn btn-outline-secondary" type="button">+</button>
+              </div>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block mb-2">
+                <button class="btn w-100 text-white fw-bold py-2" style="background-color: #402a20;">ADD TO CART</button>
+              </a>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block">
+                <button class="btn btn-outline-dark w-100 fw-bold py-2">BUY IT NOW</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Jameson -->
+  <div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow" style="background-color: #f9f4eb; border-radius: 12px;">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6 text-center">
+              <img src="https://i.pinimg.com/1200x/e4/12/c5/e412c58765540e2bb67c79a846b1f8fb.jpg" class="img-fluid rounded shadow" style="max-height: 340px; object-fit: cover;" alt="Jameson">
+            </div>
+            <div class="col-12 col-md-6">
+              <small class="text-muted text-uppercase">Gin</small>
+              <h3 class="fw-bold" style="color: #402a20;">JAMESON</h3>
+              <h4 class="text-success fw-bold">₹5,390.33</h4>
+              <p class="text-secondary small">Smooth blend with crisp herbal notes, botanicals, and a clean refreshing finish.</p>
+              <p class="fw-bold small text-uppercase mb-2">Select Flavor</p>
+              <div class="d-flex gap-2 mb-3">
+                <div class="flavor-dot border border-2 border-dark" style="background: #3b2f2f;"></div>
+                <div class="flavor-dot" style="background: #000;"></div>
+                <div class="flavor-dot" style="background: #7d5a50;"></div>
+              </div>
+              <div class="input-group mb-3" style="max-width: 120px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center" value="1" readonly>
+                <button class="btn btn-outline-secondary" type="button">+</button>
+              </div>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block mb-2">
+                <button class="btn w-100 text-white fw-bold py-2" style="background-color: #402a20;">ADD TO CART</button>
+              </a>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block">
+                <button class="btn btn-outline-dark w-100 fw-bold py-2">BUY IT NOW</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Black & White -->
+  <div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow" style="background-color: #f9f4eb; border-radius: 12px;">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6 text-center">
+              <img src="https://i.pinimg.com/1200x/ff/3e/2e/ff3e2e5339712740f7d6ebfb33d07296.jpg" class="img-fluid rounded shadow" style="max-height: 340px; object-fit: cover;" alt="Black and White">
+            </div>
+            <div class="col-12 col-md-6">
+              <small class="text-muted text-uppercase">Whiskey</small>
+              <h3 class="fw-bold" style="color: #402a20;">BLACK & WHITE</h3>
+              <h4 class="text-success fw-bold">₹6,390.33</h4>
+              <p class="text-secondary small">A classic blend with smoky undertones and a warm, lingering finish.</p>
+              <p class="fw-bold small text-uppercase mb-2">Select Flavor</p>
+              <div class="d-flex gap-2 mb-3">
+                <div class="flavor-dot border border-2 border-dark" style="background: #3b2f2f;"></div>
+                <div class="flavor-dot" style="background: #000;"></div>
+                <div class="flavor-dot" style="background: #7d5a50;"></div>
+              </div>
+              <div class="input-group mb-3" style="max-width: 120px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center" value="1" readonly>
+                <button class="btn btn-outline-secondary" type="button">+</button>
+              </div>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block mb-2">
+                <button class="btn w-100 text-white fw-bold py-2" style="background-color: #402a20;">ADD TO CART</button>
+              </a>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block">
+                <button class="btn btn-outline-dark w-100 fw-bold py-2">BUY IT NOW</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Sapphire -->
+  <div class="modal fade" id="modal4" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow" style="background-color: #f9f4eb; border-radius: 12px;">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6 text-center">
+              <img src="https://i.pinimg.com/1200x/b1/c8/66/b1c866bcb5d7beff5d6cece587998a02.jpg" class="img-fluid rounded shadow" style="max-height: 340px; object-fit: cover;" alt="Sapphire">
+            </div>
+            <div class="col-12 col-md-6">
+              <small class="text-muted text-uppercase">Distilled</small>
+              <h3 class="fw-bold" style="color: #402a20;">SAPPHIRE</h3>
+              <h4 class="text-success fw-bold">₹7,390.33</h4>
+              <p class="text-secondary small">A crystal-clear distilled spirit with delicate floral notes and a crisp, clean finish.</p>
+              <p class="fw-bold small text-uppercase mb-2">Select Flavor</p>
+              <div class="d-flex gap-2 mb-3">
+                <div class="flavor-dot border border-2 border-dark" style="background: #3b2f2f;"></div>
+                <div class="flavor-dot" style="background: #000;"></div>
+                <div class="flavor-dot" style="background: #7d5a50;"></div>
+              </div>
+              <div class="input-group mb-3" style="max-width: 120px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center" value="1" readonly>
+                <button class="btn btn-outline-secondary" type="button">+</button>
+              </div>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block mb-2">
+                <button class="btn w-100 text-white fw-bold py-2" style="background-color: #402a20;">ADD TO CART</button>
+              </a>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block">
+                <button class="btn btn-outline-dark w-100 fw-bold py-2">BUY IT NOW</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Red Label / shared -->
+  <div class="modal fade" id="modal5" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow" style="background-color: #f9f4eb; border-radius: 12px;">
+        <div class="modal-header border-0">
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-md-6 text-center">
+              <img src="https://i.pinimg.com/736x/7b/9a/7c/7b9a7c87071cb3e440d902fa51b1e1f0.jpg" class="img-fluid rounded shadow" style="max-height: 340px; object-fit: cover;" alt="Red Label">
+            </div>
+            <div class="col-12 col-md-6">
+              <small class="text-muted text-uppercase">Distilled</small>
+              <h3 class="fw-bold" style="color: #402a20;">RED LABEL</h3>
+              <h4 class="text-success fw-bold">₹7,390.33</h4>
+              <p class="text-secondary small">A bold and vibrant distilled spirit with a rich red berry character and smooth finish.</p>
+              <p class="fw-bold small text-uppercase mb-2">Select Flavor</p>
+              <div class="d-flex gap-2 mb-3">
+                <div class="flavor-dot border border-2 border-dark" style="background: #3b2f2f;"></div>
+                <div class="flavor-dot" style="background: #000;"></div>
+                <div class="flavor-dot" style="background: #7d5a50;"></div>
+              </div>
+              <div class="input-group mb-3" style="max-width: 120px;">
+                <button class="btn btn-outline-secondary" type="button">-</button>
+                <input type="text" class="form-control text-center" value="1" readonly>
+                <button class="btn btn-outline-secondary" type="button">+</button>
+              </div>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block mb-2">
+                <button class="btn w-100 text-white fw-bold py-2" style="background-color: #402a20;">ADD TO CART</button>
+              </a>
+              <a href="/website-2/scotch-add-to-cart.html" class="d-block">
+                <button class="btn btn-outline-dark w-100 fw-bold py-2">BUY IT NOW</button>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white pt-5 pb-3 border-top">
+    <div class="container">
+      <div class="row g-4">
+
+        <div class="col-12 col-md-4">
+          <h5 class="fw-bold mb-3" style="color: #8A2D3B; font-family: Georgia, serif;">🥃 SipHouse</h5>
+          <p class="text-muted small">Your one-stop destination for premium spirits — right to your door.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-dark fs-5"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-dark fs-5"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-dark fs-5"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h6 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Quick Links</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/index.html" class="text-muted text-decoration-none small">Home</a></li>
+            <li class="mb-2"><a href="/website-2/shop.html" class="text-muted text-decoration-none small">Shop</a></li>
+            <li class="mb-2"><a href="/website-2/about.html" class="text-muted text-decoration-none small">About Us</a></li>
+            <li class="mb-2"><a href="/website-2/contact.html" class="text-muted text-decoration-none small">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-2">
+          <h6 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Categories</h6>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="/website-2/scotch.html" class="text-muted text-decoration-none small">Scotch</a></li>
+            <li class="mb-2"><a href="/website-2/gin.html" class="text-muted text-decoration-none small">Gin</a></li>
+            <li class="mb-2"><a href="/website-2/whiskey.html" class="text-muted text-decoration-none small">Whiskey</a></li>
+            <li class="mb-2"><a href="/website-2/distilled.html" class="text-muted text-decoration-none small">Distilled</a></li>
+            <li class="mb-2"><a href="/website-2/un-disttled.html" class="text-muted text-decoration-none small">Un-Distilled</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <h6 class="fw-bold mb-3 text-uppercase" style="letter-spacing: 1px;">Contact Us</h6>
+          <p class="text-muted small mb-2"><i class="bi bi-geo-alt me-2" style="color: #8A2D3B;"></i>123 Spirits Lane, Mumbai, India</p>
+          <p class="text-muted small mb-2"><i class="bi bi-envelope me-2" style="color: #8A2D3B;"></i>hello@siphouse.com</p>
+          <p class="text-muted small mb-3"><i class="bi bi-telephone me-2" style="color: #8A2D3B;"></i>+91 98765 43210</p>
+          <p class="fw-bold small mb-2">Subscribe for offers</p>
+          <div class="input-group">
+            <input type="email" class="form-control border-dark shadow-none" placeholder="Your email">
+            <button class="btn text-white px-3" style="background-color: #8A2D3B;">Go</button>
+          </div>
+        </div>
+
+      </div>
+      <hr class="my-4">
+      <div class="row align-items-center">
+        <div class="col-12 col-md-6 text-center text-md-start">
+          <p class="text-muted small mb-0">© 2025 SipHouse. All rights reserved.</p>
+        </div>
+        <div class="col-12 col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="text-muted small text-decoration-none me-3">Privacy Policy</a>
+          <a href="#" class="text-muted small text-decoration-none me-3">Terms of Service</a>
+          <a href="#" class="text-muted small text-decoration-none">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

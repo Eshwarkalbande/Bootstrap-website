@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Splash</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-section img.bg-img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+        }
+
+        .dark-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .logo-img {
+            width: 350px;
+            left: 70%;
+            transform: translateX(-50% -50%);
+        }
+    </style>
+</head>
+<body class="m-0 p-0">
+
+    <a href="welcome.html" class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 4;"></a>
+
+    <div class="hero-section">
+
+        <img class="bg-img" src="https://i.pinimg.com/1200x/10/56/66/105666419226b5e7214114f64bac47a3.jpg" alt="Background">
+
+        <div class="dark-overlay"></div>
+
+        <div class="position-absolute top-50 start-50 translate-middle" style="z-index: 2;">
+            <img class="logo-img" src="/d4b01ed2-96ab-4933-8691-4404809dfbad.png" alt="Logo">
+        </div>
+
+    </div>
+
+</body>
+</html>
